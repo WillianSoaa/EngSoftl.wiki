@@ -54,7 +54,7 @@ R1.5 - Visualização e Busca de Produtos: Os usuários devem ser capazes de vis
 R1.6 - Detecção de Conflitos de Pedido: O sistema deve ajudar na detecção de conflitos potenciais, como atrasos na entrega, pedidos duplicados ou problemas de disponibilidade de produtos, facilitando a resolução proativa de problemas.
 
 ## 1.7	Características dos usuários (identificação da formação dos usuários para suas especialidades no uso do sistema, tal como ensino-médio, graduação, especialista, engenheiro, doutor, etc...)
-As características dos usuários esperados para o Sistema Gerenciador de Agendamentos variarão, incluindo:
+As características dos usuários esperados para o Sistema de Processo de compras no mercado  variarão, incluindo:
 
 Cargo ou Função: Os usuários podem ser profissionais de diversos campos, como executivos, médicos, professores, estudantes, etc.
 Permissão de Acesso: A permissão de acesso pode variar, com alguns usuários tendo privilégios administrativos e outros apenas de visualização e edição de suas agendas.
