@@ -7,6 +7,7 @@ Processo de compras no mercado
 
 ## Equipe (engenheiro e desenvolvedores):		
    Prof. Radamés Pereira
+
    Estudante. Willian Lucas Soares 
 
 	
@@ -16,12 +17,12 @@ Processo de compras no mercado
 # 1. Introdução
 ## 1.1	Resumo do Projeto
 
-O projeto de código para o processo de compras em um mercado propõe a criação de um sistema eficiente e simplificado para aquisição de produtos. Inspirado nas funcionalidades de um Sistema Gerenciador de Agendamentos, o sistema de compras visa facilitar a experiência dos clientes, oferecendo uma interface amigável e acessível em diferentes dispositivos. Por meio de funcionalidades de pesquisa e visualização, os usuários podem encontrar facilmente os itens desejados, revisar suas escolhas e finalizar as compras de forma conveniente.
+O projeto de código para o processo de compras em um mercado propõe a criação de um sistema eficiente e simplificado para aquisição de produtos. Inspirado nas funcionalidades de um Processo de Compras em um Mercado, o sistema de compras visa facilitar a experiência dos clientes, oferecendo uma interface amigável e acessível em diferentes dispositivos. Por meio de funcionalidades de pesquisa e visualização, os usuários podem encontrar facilmente os itens desejados, revisar suas escolhas e finalizar as compras de forma conveniente.
 
  
 
 ## 1.2	Plataforma de desenvolvimento (O equipamento dos desenvolvedores e ferramentas de software)
-O desenvolvimento do Sistema Gerenciador de Agendamentos utilizará as seguintes tecnologias e ferramentas:
+O desenvolvimento do Processo de Compras em um Mercado utilizará as seguintes tecnologias e ferramentas:
 
 Linguagem de Programação: Node.js e TypeScript serão as linguagens principais para o desenvolvimento, proporcionando um código mais robusto e de fácil manutenção.
 Framework de Front-End: Vue.js será empregado para criar a interface do sistema, aproveitando sua capacidade de construir interfaces de usuário interativas.
