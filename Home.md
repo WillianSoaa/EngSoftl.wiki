@@ -2,7 +2,7 @@
 # ESCOLA POLITÉCNICA
 
 
-Processo de compras no mercado 
+### Titulo.   Processo de compras no mercado 
 
 
 ## Equipe (engenheiro e desenvolvedores):		
@@ -11,7 +11,7 @@ Processo de compras no mercado
    Estudante. Willian Lucas Soares 
 
 	
-### Chapecó, 15 de outubro de 2023.
+### Chapecó, 06 de dezembro de 2023.
 
 
 # 1. Introdução
