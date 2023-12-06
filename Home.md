@@ -30,7 +30,8 @@ Framework de Back-End: Express.js será utilizado como o framework do lado do se
 Banco de Dados: O PostgreSQL será o sistema de gerenciamento de banco de dados escolhido para armazenar e gerenciar os dados do sistema.
 Ferramentas de Desenvolvimento: Para a gestão do código-fonte e colaboração entre a equipe, serão usadas ferramentas de controle de versão, como Git e GitHub.
 
-## 1.3	Os usuários do Processo de Compras em um Mercado terão a facilidade de acessar a plataforma a partir de uma variedade de dispositivos, como computadores, tablets e smartphones. Eles poderão utilizar o sistema por meio de navegadores da web em computadores de mesa, bem como em dispositivos móveis, garantindo flexibilidade e acessibilidade para todos os usuários.
+## 1.3	Plataforma de operação 
+Os usuários do Processo de Compras em um Mercado terão a facilidade de acessar a plataforma a partir de uma variedade de dispositivos, como computadores, tablets e smartphones. Eles poderão utilizar o sistema por meio de navegadores da web em computadores de mesa, bem como em dispositivos móveis, garantindo flexibilidade e acessibilidade para todos os usuários.
 
 Além disso, o sistema será projetado para ser compatível com os principais sistemas operacionais, abrangendo Windows, macOS, Linux, Android e iOS. Isso permitirá que os usuários desfrutem da funcionalidade completa do sistema, independentemente do dispositivo que estejam utilizando.
 
@@ -56,16 +57,18 @@ R1.6 - Detecção de Conflitos de Pedido: O sistema deve ajudar na detecção de
 ## 1.7	Características dos usuários (identificação da formação dos usuários para suas especialidades no uso do sistema, tal como ensino-médio, graduação, especialista, engenheiro, doutor, etc...)
 As características dos usuários esperados para o Sistema de Processo de compras no mercado  variarão, incluindo:
 
-Cargo ou Função: Os usuários podem ser profissionais de diversos campos, como executivos, médicos, professores, estudantes, etc.
-Permissão de Acesso: A permissão de acesso pode variar, com alguns usuários tendo privilégios administrativos e outros apenas de visualização e edição de suas agendas.
+Cargo ou Função: Os usuários podem ser profissionais de diversos campos, pois como esse processo se volta para a compra de produtos em um mercado, não necessita nenhuma capacitação tecnica para utilizar o programa.
+Permissão de Acesso: A permissão de acesso pode variar, com alguns usuários tendo privilégios administrativos e outros apenas de visualização e edição de suas compras.
 Frequência de Uso: A frequência de uso pode variar de uso diário a esporádico, dependendo das necessidades dos usuários.
-Nível de Instrução: Os usuários podem variar desde níveis de ensino médio até doutorado.
-Proficiência no Processo de Negócio: A proficiência no uso do sistema pode variar de iniciantes a especialistas no gerenciamento de agendas.
+Nível de Instrução: Os usuários podem variar desses niveis, utilizando sem nenhum auxilio ou com tutoriais.
+Proficiência no Processo de Negócio: A proficiência no uso do sistema pode variar de iniciantes a especialistas no gerenciamento de compras.
 Proficiência em Informática: Os usuários podem ter diferentes níveis de habilidade em tecnologia da informação, desde iniciantes até especialistas em informática.
 
 ### 2.2.1	Diagramas de casos de uso (Modelo UML de Casos de Uso)
+## Casos de uso
 
 ![Screenshot_1](https://github.com/WillianSoaa/EngSoftl/assets/147007877/740fe5c0-5ed1-442d-b43b-003129eb8833)
+
 @startuml
 
 |Cliente|
@@ -104,7 +107,7 @@ stop
 @enduml
 
 
-
+## Diagramas de atividades 
 
 
 ![part1](https://github.com/WillianSoaa/EngSoftl/assets/147007877/3707ce74-aeab-4c4c-bd5a-c000fb8c422a)
@@ -152,7 +155,9 @@ endif
 stop
 @enduml
 
+
 ![part3n](https://github.com/WillianSoaa/EngSoftl/assets/147007877/cf0c315c-09c4-4c27-982c-8909bed79243)
+
 @startuml
 title Buscar Produtos
 
@@ -174,6 +179,252 @@ endif
 stop
 @enduml
 
+## Modelo de classe de analise
+
+![](https://www.plantuml.com/plantuml/img/jPD1JiCm44NtFOMNhRX1X52h98XAgAgumH1FOQHufXqxMO0u56VWOamKaOGsY0riBETxylpzFLx719gQK2yMLGqnkct2a4iuAhZNXNDNso9pnCccEmcFYfcBIOcVJDWhLYIPEzG2NK4EdCY3xtzu-oBcDI4d_1LN1g1wyfqB9uM87-ymg0DqumCncGfUz6_HEQW9pt9EjMGuPkxUThqUKxgnbOqd2u91Etb9DcIJ75TMyO11Mlnv_POOQde1xQNbQhHJnYId1cVSX5XGF0fJY_G_nWOJEqbqe0egk8Ybon8RBvDu2qXGSjlrXeU48sQl4cI6KM2irF3V8AOPUkYl0N9dvnIhbjvbl33KzzlPnVN5NkQ2ClGQsNUlu1C0)
+@startuml
+
+class ItemCompra {
+  +ID: int
+  Nombre: string
+  Precio: float
+  Cantidad: int
+}
+
+class Cliente {
+  +ID: int
+  Nombre: string
+  Email: string
+  Contraseña: string
+}
+
+class Administrador {
+  +ID: int
+  Nombre: string
+  Email: string
+  Contraseña: string
+}
+
+class Carrinho {
+  +ID: int
+  Itens: List<ItemCompra>
+  AdicionarItem(item: ItemCompra)
+  RemoverItem(item: ItemCompra)
+  FinalizarCompra()
+}
+
+class Estoque {
+  +ID: int
+  ItemsDisponiveis: List<ItemCompra>
+  AdicionarItem(item: ItemCompra)
+  RemoverItem(item: ItemCompra)
+}
+
+class Notificacao {
+  +ID: int
+  Conteudo: string
+  DataEnvio: date
+}
+
+class Promocao {
+  +ID: int
+  Descricao: string
+  Desconto: float
+}
+
+class HistoricoCompras {
+  +ID: int
+  ClienteID: int
+  ItensComprados: List<ItemCompra>
+}
+
+@enduml
+
+
+
+## Modelo de dominio
+ 
+![](https://www.plantuml.com/plantuml/img/jLH1Rjim4Bph5OHEIGCVSYMA8eRi9W6ID6Y1t3VaEbrKv3eaxKE3FAflwCUweYo7SkMYbrm4Q3YS6SqkT14JXBHnRLMjmVo09rJrDue97TJgfLBAj12ZkXQWORSEa46bpguNMf5F-UMEtMD0hM8Av9yoT1_G46krQXbwKWC-aGKxN7kjzkfDI-WJ_gVqqW6r8wHXdm94_FqB2hmmc5j7NhugWENmVZOD106_yvI3DEYZLZUIukDRcv_osToIbEKXT0Sd90zTD7wQEL_HyHR_nVXC7bhw2Q47Jqx7uPOnyVC6ZsHpSK5npPwsIEyPimXqnubMPC30P65TsxYnF1h10X8i_RRRB0i9nuBtWHqVKLjWD47C3kG45PjYJmkvA-c0vGxtwUDao7vp_nfqVyNoT9NPP5ZwsMo_DrhgooDKEyjA7Qoka7TprEeI0tf3C21PTDZ0-hpkoFM7kXY0xajrXNl1A-RH1J7uc2M7lJcYU0ixnGdUC12jlgmahC63xpviMAi7YflSGCVSptDKqNpTIiXAEhn0Rxi_rny0)
+@startuml
+
+package "Sistema" {
+  class ItemCompra {
+    +ID: int
+    Nombre: string
+    Precio: float
+    Cantidad: int
+  }
+
+  class Cliente {
+    +ID: int
+    Nombre: string
+    Email: string
+    Contraseña: string
+  }
+
+  class Administrador {
+    +ID: int
+    Nombre: string
+    Email: string
+    Contraseña: string
+  }
+
+  class Carrinho {
+    +ID: int
+    Itens: List<ItemCompra>
+    AdicionarItem(item: ItemCompra)
+    RemoverItem(item: ItemCompra)
+    FinalizarCompra()
+  }
+
+  class Estoque {
+    +ID: int
+    ItemsDisponiveis: List<ItemCompra>
+    AdicionarItem(item: ItemCompra)
+    RemoverItem(item: ItemCompra)
+  }
+
+  class Notificacao {
+    +ID: int
+    Conteudo: string
+    DataEnvio: date
+  }
+
+  class Promocao {
+    +ID: int
+    Descricao: string
+    Desconto: float
+  }
+
+  class HistoricoCompras {
+    +ID: int
+    ClienteID: int
+    ItensComprados: List<ItemCompra>
+  }
+
+  Cliente -- Carrinho: Realiza Compras
+  Administrador -- Estoque: Gerencia Estoque
+
+  Carrinho "1" -- "*" ItemCompra: Contem
+  Cliente "1" -- "*" Notificacao: Recebe
+
+  Estoque "1" -- "*" ItemCompra: Mantem
+  Estoque "1" -- "*" Promocao: Oferece
+
+  Cliente -- HistoricoCompras: Visualiza
+
+  Promocao -- Carrinho: Aplica
+}
+
+@enduml
+
+## Diagrama de sequencias 
+
+![](https://www.plantuml.com/plantuml/img/jP7D3S8m34RlcSBglGlqW8egMA1Y09CQrLAJL4cAW7KuC00ZT34SMebVYHEN9BBp_A8lPOZeus0wfNeviEOUROIgOxAH00Di0lcNNbPpY6GG6eBAcTvZoDB5-fZAIg6El4U1xsHQ85_CtGAMZSnn5Zrm91i07MZqdcth7kGyQjeW5poDAKHdT-mDZfVnx5H3xy27RSqMEpw9RNhf7nG2XA6J5A6LNCQhP-rID7gAvhTnTU0jFS7Vf2NP9dtI3G00)
+
+@startuml
+
+participant Cliente as User
+participant "Sistema de Compras" as System
+
+activate User
+User -> System: Adicionar itens ao carrinho
+activate System
+System --> User: Confirmação
+deactivate System
+
+User -> System: Finalizar Compra
+activate System
+System --> User: Confirmação
+deactivate System
+
+User -> System: Consultar histórico de compras
+activate System
+System --> User: Exibe histórico
+deactivate System
+
+@enduml
+
+
+## Diagrama de estado 
+
+![](https://www.plantuml.com/plantuml/img/XLAnJWCn3Dtp5PwH-WCTK4-tm88GbReW1kikGAHSWfna0V4r39qwyGdtOyH9hvUcLx7Ppyz-zaispYFvC6WXdczUOBMwXLOhQRnyGDi47oFLOM-5Y4Glbulm9G2czbXwac_AUU8sECyJeqZNKyBCYbOAhE7Ug4uXmLOwD_vOyLrjT6sTrCVJSv0lb4H8F0bvT4vFa-6yVjKIxhJcLT607LOAJS-XGMfiYqJAl3FzX4ASE-7LQjQueEERt4KhBAdkA9D1O7JyPNWsO4chT60hjSo4Hx9zyAnuWKtYwHngxV11M1n8gMFS7_sfUBFFiMLdqwOOaV70riylTNbRkUTEkO1QVHRrM5r0_zVRIDFpd_u3)
+
+@startuml
+
+[*] --> ClienteNaoAutenticado
+
+state ClienteNaoAutenticado {
+  [*] --> NaoRegistrado
+  NaoRegistrado --> Registrado : Registro
+  Registrado --> Autenticado : Iniciar Sessão
+}
+
+state ClienteAutenticado {
+  [*] --> Inicio
+  Inicio --> CerrarSessao : Cerrar Sessão
+  CerrarSessao --> ClienteNaoAutenticado : Confirmacao
+  Inicio --> AdicionarAoCarrinho : Adicionar ao Carrinho
+  Inicio --> ConsultarHistorico : Consultar Histórico
+}
+
+state AdicionarAoCarrinho {
+  [*] --> SelecionarProduto
+  SelecionarProduto --> ConfirmarCompra : Confirmar Seleção
+  ConfirmarCompra --> Inicio : Voltar a Início
+}
+
+state ConsultarHistorico {
+  [*] --> VisualizarHistorico
+  VisualizarHistorico --> Inicio : Voltar a Início
+}
+
+@enduml
+
+## Diagrama de componentes 
+
+![](https://www.plantuml.com/plantuml/img/bPF1JiCm38RlUGghzxq2sYYJu310sWK9xM2I015fNPmK8I4U1d7O0_08UJ7IXdLbAv6uL7NzrVR_nvaxZ-pRoWhHe7p21mt5sZYlAopWJG3SBXfh98Pj-2HOQPQew6RJ9LRXIxMMG6aegMeOtKQy2o4jjGgA4gskLVXWGmwMhrvpJQu0t0Le4u7iX53eyGvTx7tQFMF5izZ6_Knm4QT97Vg-fJMwzhf_NwZAr75SZZYdB3AR-f7wOEayFRS9lIHlxgCIYIbtpLJHBZYFDOYDfB6IQUamcvrCYy_-C1QHumPrEUX0ThRUu4UE6epAGRySp85xQtFKiUSv_7Xh_dyy4ryFvV-9x7tCDIwkMiznuTUQNqpOZbTVY7aSlBjftm00)
+
+@startuml
+
+package "Sistema" {
+  [Aplicação MercadoX]
+  [Módulo de Compras]
+}
+
+cloud "Calendários Externos" as ExternalCalendars
+
+database "Base de Dados" {
+  [ItemCompra]
+  [Cliente]
+  [Administrador]
+  [Carrinho]
+  [Estoque]
+  [Notificacao]
+  [Promocao]
+  [HistoricoCompras]
+}
+
+[Aplicação MercadoX] --> [Módulo de Compras]
+
+[Aplicação MercadoX] --> [ItemCompra]
+[Aplicação MercadoX] --> [Cliente]
+[Aplicação MercadoX] --> [Administrador]
+[Aplicação MercadoX] --> [Carrinho]
+[Aplicação MercadoX] --> [Estoque]
+[Aplicação MercadoX] --> [Notificacao]
+[Aplicação MercadoX] --> [Promocao]
+[Aplicação MercadoX] --> [HistoricoCompras]
+
+[Aplicação MercadoX] --> ExternalCalendars
+[Aplicação MercadoX] --> [Módulo de Compras]
+
+[Módulo de Compras] --> [Estoque]
+[Módulo de Compras] --> [Carrinho]
+
+[Aplicação MercadoX] --> "Outros Serviços Externos"
+
+@enduml
 
 
 
